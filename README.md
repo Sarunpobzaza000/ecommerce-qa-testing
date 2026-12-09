@@ -4,7 +4,7 @@ Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/
 
 ## Project Status
 
-🔄 **In Progress**: manual testing and bug reporting complete; Test Summary Report next
+✅ **Manual testing complete** (see the [Test Summary Report](test-execution/Test_Summary_Report.md)) · 🔄 Test automation next
 
 ### Results by test account
 
@@ -98,7 +98,7 @@ ecommerce-qa-testing/
 | [Test Cases](test-cases/Test_Cases.md) | ✅ Done (26 cases) |
 | Test Execution | ✅ Done for standard_user, problem_user, and error_user |
 | Bug Reports | ✅ Done (11 bugs reported) |
-| Test Summary Report | ⏳ Planned |
+| [Test Summary Report](test-execution/Test_Summary_Report.md) | ✅ Done |
 | Automated Tests | ⏳ Planned |
 
 ## Tools
