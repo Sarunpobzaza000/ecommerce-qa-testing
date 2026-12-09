@@ -255,6 +255,19 @@ Site under test: [SauceDemo](https://www.saucedemo.com/) · Browser: Google Chro
 | **Actual Result** | After each add or remove action, the shopping cart displayed the correct products. Product A appeared after it was added, Product B appeared after it was added, and Product A no longer appeared after it was removed while Product B remained in the cart. |
 | **Status** | PASS |
 
+### TC-CART-006 — View Product Details from Cart
+
+| Field | Value |
+|---|---|
+| **Test Case ID** | TC-CART-006 |
+| **Test Scenario** | Verify that clicking a product name in the cart opens the details of that same product |
+| **Preconditions** | User is logged in and a product is in the shopping cart |
+| **Test Data** | Any product added to the cart |
+| **Test Steps** | 1. Open the shopping cart.<br>2. Click the product name.<br>3. Verify the product details page that opens. |
+| **Expected Result** | The details page of the same product should be displayed (same name, description, price, and image). |
+| **Actual Result** | standard_user: The detail page displayed same product detail · problem_user: A different product's details page was displayed. See BUG-001. |
+| **Status** | PASS |
+
 ## 4. Checkout
 
 ### TC-CHECKOUT-001 — Valid Checkout Information
