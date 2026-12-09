@@ -12,7 +12,7 @@ Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/
 |---|---|---|---|---|---|---|
 | `standard_user` | 26 / 26 | 26 | 0 | 0 | 0 | 0 |
 | `problem_user` | 21 / 26 | 8 | 11 | 2 | 5 | 7 |
-| `error_user` | 21 / 26 (3 to confirm) | 8 | 10 | 0 | 5 | 7 |
+| `error_user` | 21 / 26 | 11 | 10 | 0 | 5 | 7 |
 
 Details: [problem_user results](test-execution/Execution_problem_user.md) · [error_user results](test-execution/Execution_error_user.md)
 
@@ -96,7 +96,7 @@ ecommerce-qa-testing/
 |---|---|
 | [Test Plan](test-plan/Test_Plan.md) | ✅ Done |
 | [Test Cases](test-cases/Test_Cases.md) | ✅ Done (26 cases) |
-| Test Execution | ✅ Done for standard_user, problem_user, and error_user (3 error_user cases to confirm) |
+| Test Execution | ✅ Done for standard_user, problem_user, and error_user |
 | Bug Reports | ✅ Done (11 bugs reported) |
 | Test Summary Report | ⏳ Planned |
 | Automated Tests | ⏳ Planned |

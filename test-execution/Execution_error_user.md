@@ -11,14 +11,13 @@
 
 | Status | Count |
 |---|---|
-| PASS | 8 |
+| PASS | 11 |
 | FAIL | 10 |
 | BLOCKED | 0 |
 | Not run (not account-specific) | 5 |
-| To confirm | 3 |
 | **Total** | **26** |
 
-> Update the counts after you confirm the rows marked `<PASS / FAIL>`.
+**7 bugs found** (1 Critical, 2 High, 3 Medium, 1 Low). 3 of them also occur with problem_user.
 
 ## Results
 
@@ -65,7 +64,7 @@
 | TC-CHECKOUT-002 | PASS | — | "Error: First Name is required" was displayed |
 | TC-CHECKOUT-003 | FAIL | BUG-010 | No error shown; user reaches Overview without Last Name |
 | TC-CHECKOUT-004 | PASS | — | "Error: Postal Code is required" was displayed |
-| TC-CHECKOUT-005 | PASS | — | Item total, Tax, and Total were calculated and displayed correctly |
+| TC-CHECKOUT-005 | PASS | — | Item total $29.99, Tax $2.40, Total $32.39 for one Sauce Labs Backpack |
 | TC-CHECKOUT-006 | FAIL | BUG-011 | "Finish" does nothing; order cannot be completed |
 
 ## Bugs Found with error_user
