@@ -4,15 +4,41 @@ Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/
 
 ## Project Status
 
-🔄 **In Progress**: manual test execution
+🔄 **In Progress**: bug hunting with SauceDemo test accounts
 
-| Area | Test Cases | Executed | Passed | Failed |
-|---|---|---|---|---|
-| Login | 6 | 6 | 6 | 0 |
-| Product Catalog | 8 | 8 | 8 | 0 |
-| Shopping Cart | 5 | 0 | 0 | 0 |
-| Checkout | 6 | 0 | 0 | 0 |
-| **Total** | **25** | **14** | **14** | **0** |
+### Results by test account
+
+| Test Account | Executed | Passed | Failed | Blocked | Not Run | Bugs Found |
+|---|---|---|---|---|---|---|
+| `standard_user` | 26 / 26 | 26 | 0 | 0 | 0 | 0 |
+| `problem_user` | 21 / 26 | 8 | 11 | 2 | 5 | 7 |
+| `error_user` | Planned | — | — | — | — | — |
+
+Details: [problem_user execution results](test-execution/Execution_problem_user.md)
+
+### Test cases by area
+
+| Area | Test Cases |
+|---|---|
+| Login | 6 |
+| Product Catalog | 8 |
+| Shopping Cart | 6 |
+| Checkout | 6 |
+| **Total** | **26** |
+
+## Bugs Found
+
+| Bug ID | Title | Severity |
+|---|---|---|
+| [BUG-001](bug-reports/BUG-001-cart-item-opens-wrong-product.md) | Clicking a product opens a different product's details page | Medium |
+| [BUG-002](bug-reports/BUG-002-same-image-for-all-products.md) | All products display the same image | Medium |
+| [BUG-003](bug-reports/BUG-003-sort-options-not-working.md) | Product sort options other than "Name (A to Z)" cannot be selected | Medium |
+| [BUG-004](bug-reports/BUG-004-cannot-remove-on-products-page.md) | "Remove" button on the Products page does not remove the product | Low |
+| [BUG-005](bug-reports/BUG-005-last-name-input-overwrites-first-name.md) | Typing in "Last Name" overwrites "First Name", so checkout cannot be completed | Critical |
+| [BUG-006](bug-reports/BUG-006-item-not-found-invalid-price.md) | Product details page shows "ITEM NOT FOUND" with invalid price $√-1 | High |
+| [BUG-007](bug-reports/BUG-007-add-to-cart-not-working-for-some-products.md) | "Add to cart" does not work for some products on the Products page | High |
+
+All 7 bugs were found with `problem_user`.
 
 ## Testing Scope
 
@@ -43,7 +69,7 @@ See the full [Test Plan](test-plan/Test_Plan.md) for details.
 | Application | https://www.saucedemo.com/ |
 | OS | Windows |
 | Browser | Google Chrome |
-| Test Account | `standard_user` (plus other SauceDemo accounts for bug finding) |
+| Test Accounts | `standard_user` (functional testing), `problem_user` and `error_user` (bug finding) |
 
 ## Project Structure
 
@@ -53,9 +79,9 @@ ecommerce-qa-testing/
 ├── test-plan/
 │   └── Test_Plan.md        # Scope, approach, environment, criteria, risks
 ├── test-cases/
-│   └── Test_Cases.md       # 25 test cases with results
-├── test-execution/         # Test execution results and summary report
-├── bug-reports/            # Bug reports for failed test cases
+│   └── Test_Cases.md       # 26 test cases with results
+├── test-execution/         # Results per test account and notes
+├── bug-reports/            # 7 bug reports (BUG-001 to BUG-007)
 ├── screenshots/            # Test evidence
 └── automation/             # Automated tests (planned)
 ```
@@ -65,9 +91,9 @@ ecommerce-qa-testing/
 | Deliverable | Status |
 |---|---|
 | [Test Plan](test-plan/Test_Plan.md) | ✅ Done |
-| [Test Cases](test-cases/Test_Cases.md) | ✅ Done (25 cases) |
-| Test Execution | 🔄 In progress (14 of 25) |
-| Bug Reports | ⏳ Planned |
+| [Test Cases](test-cases/Test_Cases.md) | ✅ Done (26 cases) |
+| Test Execution | 🔄 In progress (standard_user and problem_user done, error_user next) |
+| Bug Reports | 🔄 In progress (7 bugs reported) |
 | Test Summary Report | ⏳ Planned |
 | Automated Tests | ⏳ Planned |
 

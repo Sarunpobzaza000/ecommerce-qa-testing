@@ -102,9 +102,9 @@ All accounts use the password `secret_sauce`.
 |---|---|---|
 | Login | TC-LOGIN | 6 |
 | Product Catalog | TC-PRODUCT | 8 |
-| Shopping Cart | TC-CART | 5 |
+| Shopping Cart | TC-CART | 6 |
 | Checkout | TC-CHECKOUT | 6 |
-| **Total** | | **25** |
+| **Total** | | **26** |
 
 ## 7. Entry and Exit Criteria
 
@@ -116,7 +116,7 @@ All accounts use the password `secret_sauce`.
 
 ### 7.2 Exit Criteria (when testing is finished)
 
-- All 25 test cases have been run.
+- All 26 test cases have been run with `standard_user`, and re-run with `problem_user` and `error_user` where relevant.
 - Every failed test case has a bug report.
 - All test results and evidence have been committed to GitHub.
 - The Test Summary Report is complete.
@@ -133,7 +133,7 @@ Each bug report in `bug-reports/` will include:
 - **Expected Result** and **Actual Result**
 - **Severity**: Critical, High, Medium, or Low
 - **Priority**: High, Medium, or Low
-- **Evidence** (a screenshot or a screen recording)
+- **Evidence** (a Jam.dev recording, plus a screenshot where useful)
 
 ### Severity Levels
 
@@ -149,10 +149,10 @@ Each bug report in `bug-reports/` will include:
 | Deliverable | Location | Status |
 |---|---|---|
 | Test Plan | `test-plan/Test_Plan.md` | ✅ Done |
-| Test Cases | `test-cases/Test_Cases.md` | ✅ Done (25 cases) |
-| Test Execution Results | `test-execution/` | 🔄 In progress |
-| Screenshots and Evidence | `screenshots/` | ⏳ Not started |
-| Bug Reports | `bug-reports/` | ⏳ Not started |
+| Test Cases | `test-cases/Test_Cases.md` | ✅ Done (26 cases) |
+| Test Execution Results | `test-execution/` | 🔄 In progress (standard_user and problem_user done) |
+| Screenshots and Evidence | `screenshots/`, Jam.dev recordings | 🔄 In progress |
+| Bug Reports | `bug-reports/` | 🔄 In progress (7 bugs) |
 | Test Summary Report | `test-execution/` | ⏳ Not started |
 | Automated Tests | `automation/` | ⏳ Not started |
 
