@@ -4,7 +4,7 @@ Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/
 
 ## Project Status
 
-🔄 **In Progress**: bug hunting with SauceDemo test accounts
+🔄 **In Progress**: manual testing and bug reporting complete; Test Summary Report next
 
 ### Results by test account
 
@@ -12,9 +12,9 @@ Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/
 |---|---|---|---|---|---|---|
 | `standard_user` | 26 / 26 | 26 | 0 | 0 | 0 | 0 |
 | `problem_user` | 21 / 26 | 8 | 11 | 2 | 5 | 7 |
-| `error_user` | Planned | — | — | — | — | — |
+| `error_user` | 21 / 26 (3 to confirm) | 8 | 10 | 0 | 5 | 7 |
 
-Details: [problem_user execution results](test-execution/Execution_problem_user.md)
+Details: [problem_user results](test-execution/Execution_problem_user.md) · [error_user results](test-execution/Execution_error_user.md)
 
 ### Test cases by area
 
@@ -28,17 +28,21 @@ Details: [problem_user execution results](test-execution/Execution_problem_user.
 
 ## Bugs Found
 
-| Bug ID | Title | Severity |
-|---|---|---|
-| [BUG-001](bug-reports/BUG-001-cart-item-opens-wrong-product.md) | Clicking a product opens a different product's details page | Medium |
-| [BUG-002](bug-reports/BUG-002-same-image-for-all-products.md) | All products display the same image | Medium |
-| [BUG-003](bug-reports/BUG-003-sort-options-not-working.md) | Product sort options other than "Name (A to Z)" cannot be selected | Medium |
-| [BUG-004](bug-reports/BUG-004-cannot-remove-on-products-page.md) | "Remove" button on the Products page does not remove the product | Low |
-| [BUG-005](bug-reports/BUG-005-last-name-input-overwrites-first-name.md) | Typing in "Last Name" overwrites "First Name", so checkout cannot be completed | Critical |
-| [BUG-006](bug-reports/BUG-006-item-not-found-invalid-price.md) | Product details page shows "ITEM NOT FOUND" with invalid price $√-1 | High |
-| [BUG-007](bug-reports/BUG-007-add-to-cart-not-working-for-some-products.md) | "Add to cart" does not work for some products on the Products page | High |
+**11 unique bugs**: 2 Critical, 3 High, 5 Medium, 1 Low.
 
-All 7 bugs were found with `problem_user`.
+| Bug ID | Title | Severity | problem_user | error_user |
+|---|---|---|---|---|
+| [BUG-001](bug-reports/BUG-001-cart-item-opens-wrong-product.md) | Clicking a product opens a different product's details page | Medium | ✅ | |
+| [BUG-002](bug-reports/BUG-002-same-image-for-all-products.md) | All products display the same image | Medium | ✅ | |
+| [BUG-003](bug-reports/BUG-003-sort-options-not-working.md) | Product sort options other than "Name (A to Z)" cannot be selected | Medium | ✅ | ✅ |
+| [BUG-004](bug-reports/BUG-004-cannot-remove-on-products-page.md) | "Remove" button on the Products page does not remove the product | Low | ✅ | ✅ |
+| [BUG-005](bug-reports/BUG-005-last-name-input-overwrites-first-name.md) | Typing in "Last Name" overwrites "First Name", so checkout cannot be completed | Critical | ✅ | |
+| [BUG-006](bug-reports/BUG-006-item-not-found-invalid-price.md) | Product details page shows "ITEM NOT FOUND" with invalid price $√-1 | High | ✅ | |
+| [BUG-007](bug-reports/BUG-007-add-to-cart-not-working-for-some-products.md) | "Add to cart" does not work for some products on the Products page | High | ✅ | ✅ |
+| [BUG-008](bug-reports/BUG-008-product-details-missing-information.md) | Product details page shows only the name and price | Medium | | ✅ |
+| [BUG-009](bug-reports/BUG-009-last-name-field-cannot-be-filled.md) | "Last Name" field on the checkout form does not accept input | High | | ✅ |
+| [BUG-010](bug-reports/BUG-010-checkout-continues-without-last-name.md) | Checkout continues to the Overview page without the required "Last Name" | Medium | | ✅ |
+| [BUG-011](bug-reports/BUG-011-finish-button-does-not-work.md) | "Finish" button on the Checkout Overview page does not complete the order | Critical | | ✅ |
 
 ## Testing Scope
 
@@ -81,7 +85,7 @@ ecommerce-qa-testing/
 ├── test-cases/
 │   └── Test_Cases.md       # 26 test cases with results
 ├── test-execution/         # Results per test account and notes
-├── bug-reports/            # 7 bug reports (BUG-001 to BUG-007)
+├── bug-reports/            # 11 bug reports (BUG-001 to BUG-011)
 ├── screenshots/            # Test evidence
 └── automation/             # Automated tests (planned)
 ```
@@ -92,8 +96,8 @@ ecommerce-qa-testing/
 |---|---|
 | [Test Plan](test-plan/Test_Plan.md) | ✅ Done |
 | [Test Cases](test-cases/Test_Cases.md) | ✅ Done (26 cases) |
-| Test Execution | 🔄 In progress (standard_user and problem_user done, error_user next) |
-| Bug Reports | 🔄 In progress (7 bugs reported) |
+| Test Execution | ✅ Done for standard_user, problem_user, and error_user (3 error_user cases to confirm) |
+| Bug Reports | ✅ Done (11 bugs reported) |
 | Test Summary Report | ⏳ Planned |
 | Automated Tests | ⏳ Planned |
 

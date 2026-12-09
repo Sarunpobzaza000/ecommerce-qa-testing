@@ -150,9 +150,9 @@ Each bug report in `bug-reports/` will include:
 |---|---|---|
 | Test Plan | `test-plan/Test_Plan.md` | ✅ Done |
 | Test Cases | `test-cases/Test_Cases.md` | ✅ Done (26 cases) |
-| Test Execution Results | `test-execution/` | 🔄 In progress (standard_user and problem_user done) |
+| Test Execution Results | `test-execution/` | ✅ Done (standard_user, problem_user, error_user) |
 | Screenshots and Evidence | `screenshots/`, Jam.dev recordings | 🔄 In progress |
-| Bug Reports | `bug-reports/` | 🔄 In progress (7 bugs) |
+| Bug Reports | `bug-reports/` | ✅ Done (11 bugs) |
 | Test Summary Report | `test-execution/` | ⏳ Not started |
 | Automated Tests | `automation/` | ⏳ Not started |
 
