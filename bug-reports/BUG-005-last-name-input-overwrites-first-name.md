@@ -25,7 +25,7 @@
 
 ## Actual Result
 - Characters typed into "Last Name" appear in "First Name" instead and replace the text already typed there.
-- "Last Name" stays empty, so "Error: Last Name is required" is displayed after clicking "Continue". <Confirm the exact error message you saw.>
+- "Last Name" stays empty, so "Error: Last Name is required" is displayed after clicking "Continue".
 - The user cannot reach the Checkout: Overview page.
 
 ## Impact

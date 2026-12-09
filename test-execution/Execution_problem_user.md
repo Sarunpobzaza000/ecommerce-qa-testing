@@ -62,9 +62,9 @@
 | Test Case | Status | Bug ID | Note |
 |---|---|---|---|
 | TC-CHECKOUT-001 | FAIL | BUG-005 | Typing in Last Name overwrites First Name; cannot continue |
-| TC-CHECKOUT-002 | <PASS / FAIL> | <BUG ID or —> | <What happened with an empty First Name> |
-| TC-CHECKOUT-003 | <PASS / FAIL> | <BUG ID or —> | <What happened with an empty Last Name> |
-| TC-CHECKOUT-004 | <PASS / FAIL> | <BUG ID or —> | <What happened with an empty Postal Code> |
+| TC-CHECKOUT-002 | FAIL | BUG-005 | Typing in Last Name overwrites First Name; cannot continue |
+| TC-CHECKOUT-003 | PASS | - | "Error: Last Name is required" was displayed. |
+| TC-CHECKOUT-004 | FAIL | BUG-005 | Typing in Last Name overwrites First Name; cannot continue |
 | TC-CHECKOUT-005 | BLOCKED | BUG-005 | Checkout Overview cannot be reached |
 | TC-CHECKOUT-006 | BLOCKED | BUG-005 | Order cannot be completed |
 

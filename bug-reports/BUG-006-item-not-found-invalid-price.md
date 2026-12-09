@@ -13,10 +13,10 @@
 
 ## Steps to Reproduce
 1. Log in as problem_user / secret_sauce.
-2. On the Products page, click the product name "<product name>".
+2. On the Products page, click the product name "Sauce Labs Backpack".
 
 ## Expected Result
-The details page for "<product name>" is displayed with its correct name, description, price, and image.
+The details page for "Sauce Labs Backpack" is displayed with its correct name, description, price, and image.
 
 ## Actual Result
 A details page is displayed with:
@@ -25,9 +25,9 @@ A details page is displayed with:
 - Price: "$√-1"
 - An "Add to cart" button is still shown.
 
-URL: <paste the URL from the address bar>
+URL: https://www.saucedemo.com/cart.html
 
-After clicking "Add to cart": <describe what happened>
+After clicking "Add to cart": There are only "Sauce Labs Backpack", "Sauce Labs Bike Light" and "Sauce Labs Onesie" that can be added to cart, the others cannot be added to cart.
 
 ## Impact
 Customers see an error page with an impossible price but are still offered "Add to cart" for an item that does not exist.

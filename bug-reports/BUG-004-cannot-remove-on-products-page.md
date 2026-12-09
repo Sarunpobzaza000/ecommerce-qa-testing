@@ -13,14 +13,14 @@
 
 ## Steps to Reproduce
 1. Log in as problem_user / secret_sauce.
-2. On the Products page, click "Add to cart" on "<product name>".
+2. On the Products page, click "Add to cart" on "Sauce Labs Backpack".
 3. Click the "Remove" button on the same product.
 
 ## Expected Result
 The product is removed from the cart, the button changes back to "Add to cart", and the cart badge count decreases.
 
 ## Actual Result
-The product is not removed. <Describe what you saw: the button stays as "Remove", the badge count does not change.>
+The product is not removed.The button stays as "Remove", the badge count changes from "nothing" to "1".
 The same product can be removed successfully from the Shopping Cart page.
 
 ## Impact
