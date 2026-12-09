@@ -20,12 +20,12 @@
 The product is removed from the cart, the button changes back to "Add to cart", and the cart badge count decreases.
 
 ## Actual Result
-The product is not removed.The button stays as "Remove", the badge count changes from "nothing" to "1".
-The same product can be removed successfully from the Shopping Cart page.
+- After clicking "Add to cart", the button changes to "Remove" and the cart badge shows "1".
+- After clicking "Remove", the product is not removed: the button still shows "Remove" and the cart badge still shows "1".
+- The same product can be removed successfully from the Shopping Cart page.
 
 ## Impact
 Customers cannot remove products from the Products page. Workaround: remove the product from the Shopping Cart page.
 
 ## Evidence
-- Screenshot: [BUG-004.png](../screenshots/BUG-004.png)
 - Jam recording: https://jam.dev/c/1dbd11d5-2b57-429b-9397-efc8b8cba087

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Bug ID** | BUG-005 |
-| **Related Test Case** | TC-CHECKOUT-001, TC-CHECKOUT-003 (blocks TC-CHECKOUT-005, TC-CHECKOUT-006) |
+| **Related Test Case** | TC-CHECKOUT-001, TC-CHECKOUT-002, TC-CHECKOUT-004 (blocks TC-CHECKOUT-005, TC-CHECKOUT-006) |
 | **Environment** | Windows, Google Chrome, https://www.saucedemo.com/ |
 | **Test Account** | problem_user |
 | **Severity** | Critical |
@@ -32,6 +32,5 @@
 No order can be completed. This blocks the main purchase flow, so TC-CHECKOUT-005 and TC-CHECKOUT-006 could not be executed for problem_user.
 
 ## Evidence
-- Screenshot: [BUG-005.png](../screenshots/BUG-005.png)
 - Jam recording (input overwritten): https://jam.dev/c/11f8f44c-d567-41ea-92d8-27a36cecf973
 - Jam recording (checkout blocked): https://jam.dev/c/ec9e7e59-6a8f-409d-bebe-6761b3ab551d

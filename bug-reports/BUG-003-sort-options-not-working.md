@@ -27,5 +27,4 @@ None of the options can be selected except "Name (A to Z)". the dropdown returns
 Customers cannot sort products by name (Z to A) or by price. They can still browse all products in the default order.
 
 ## Evidence
-- Screenshot: [BUG-003.png](../screenshots/BUG-003.png)
 - Jam recording: https://jam.dev/c/c8c726cd-584b-400c-971e-bfa71fc897b1

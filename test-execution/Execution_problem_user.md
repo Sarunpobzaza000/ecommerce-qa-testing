@@ -12,13 +12,12 @@
 | Status | Count |
 |---|---|
 | PASS | 8 |
-| FAIL | 8 |
+| FAIL | 11 |
 | BLOCKED | 2 |
 | Not run (not account-specific) | 5 |
-| To confirm | 3 |
 | **Total** | **26** |
 
-> Update the counts after you confirm the rows marked `<PASS / FAIL>`.
+**7 bugs found** (1 Critical, 2 High, 3 Medium, 1 Low).
 
 ## Results
 
@@ -43,7 +42,7 @@
 | TC-PRODUCT-004 | FAIL | BUG-003 | "Name (Z to A)" cannot be selected |
 | TC-PRODUCT-005 | FAIL | BUG-003 | "Price (low to high)" cannot be selected |
 | TC-PRODUCT-006 | FAIL | BUG-003 | "Price (high to low)" cannot be selected |
-| TC-PRODUCT-007 | PASS | — | Product added correctly |
+| TC-PRODUCT-007 | FAIL | BUG-007 | Only 3 of 6 products can be added to the cart |
 | TC-PRODUCT-008 | FAIL | BUG-004 | "Remove" on the Products page does not remove the product |
 
 ### 3. Shopping Cart
@@ -62,9 +61,9 @@
 | Test Case | Status | Bug ID | Note |
 |---|---|---|---|
 | TC-CHECKOUT-001 | FAIL | BUG-005 | Typing in Last Name overwrites First Name; cannot continue |
-| TC-CHECKOUT-002 | FAIL | BUG-005 | Typing in Last Name overwrites First Name; cannot continue |
-| TC-CHECKOUT-003 | PASS | - | "Error: Last Name is required" was displayed. |
-| TC-CHECKOUT-004 | FAIL | BUG-005 | Typing in Last Name overwrites First Name; cannot continue |
+| TC-CHECKOUT-002 | FAIL | BUG-005 | Text typed into Last Name appears in First Name, so the "First Name is required" check cannot be verified |
+| TC-CHECKOUT-003 | PASS | — | "Error: Last Name is required" was displayed |
+| TC-CHECKOUT-004 | FAIL | BUG-005 | Last Name text goes into First Name, so the "Postal Code is required" check cannot be verified on its own |
 | TC-CHECKOUT-005 | BLOCKED | BUG-005 | Checkout Overview cannot be reached |
 | TC-CHECKOUT-006 | BLOCKED | BUG-005 | Order cannot be completed |
 
@@ -78,3 +77,4 @@
 | BUG-004 | "Remove" button on the Products page does not remove the product | Low |
 | BUG-005 | Typing in "Last Name" overwrites "First Name", so checkout cannot be completed | Critical |
 | BUG-006 | Product details page shows "ITEM NOT FOUND" with invalid price $√-1 | High |
+| BUG-007 | "Add to cart" does not work for some products on the Products page | High |

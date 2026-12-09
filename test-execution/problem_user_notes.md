@@ -15,6 +15,9 @@ https://jam.dev/c/be0c5a09-e1bf-4f7b-8083-d255e230d7a3
 5.The user can not remove in the Products page but can remove product in the Shopping Cart page.
 https://jam.dev/c/1dbd11d5-2b57-429b-9397-efc8b8cba087
 
+8.The user can only add "Sauce Labs Backpack", "Sauce Labs Bike Light" and "Sauce Labs Onesie" while "Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket" and "Test.allTheThings() T-Shirt (Red)" cannot be added.
+https://jam.dev/c/9202bd23-30b3-4900-a086-a8a2b876398e
+
 # Shopping Cart page
 No bug
 

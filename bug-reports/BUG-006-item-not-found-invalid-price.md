@@ -8,15 +8,15 @@
 | **Test Account** | problem_user |
 | **Severity** | High |
 | **Priority** | High |
-| **Reproducible** | <Always / Sometimes> |
+| **Reproducible** | Always |
 | **Status** | Open |
 
 ## Steps to Reproduce
 1. Log in as problem_user / secret_sauce.
-2. On the Products page, click the product name "Sauce Labs Backpack".
+2. On the Products page, click the product name "Sauce Labs Fleece Jacket".
 
 ## Expected Result
-The details page for "Sauce Labs Backpack" is displayed with its correct name, description, price, and image.
+The details page for "Sauce Labs Fleece Jacket" is displayed with its correct name, description, price, and image.
 
 ## Actual Result
 A details page is displayed with:
@@ -25,9 +25,9 @@ A details page is displayed with:
 - Price: "$√-1"
 - An "Add to cart" button is still shown.
 
-URL: https://www.saucedemo.com/cart.html
+URL: https://www.saucedemo.com/inventory-item.html?id=6
 
-After clicking "Add to cart": There are only "Sauce Labs Backpack", "Sauce Labs Bike Light" and "Sauce Labs Onesie" that can be added to cart, the others cannot be added to cart.
+After clicking "Add to cart": The product can add to cart and the badge count changes to "1", But in cart page does not show any products.
 
 ## Impact
 Customers see an error page with an impossible price but are still offered "Add to cart" for an item that does not exist.
