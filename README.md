@@ -1,10 +1,12 @@
 # E-Commerce QA Testing Project
 
-Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/), a public practice e-commerce website. The project covers test planning, test case design, test execution, and bug reporting. Test automation is planned as the next phase.
+![Tests](https://github.com/Sarunpobzaza000/ecommerce-qa-testing/actions/workflows/tests.yml/badge.svg)
+
+Manual QA testing of the checkout flow on [SauceDemo](https://www.saucedemo.com/), a public practice e-commerce website. The project covers test planning, test case design, manual test execution, bug reporting, and automated regression testing with Python, Playwright, and Pytest, run on every push with GitHub Actions.
 
 ## Project Status
 
-✅ **Manual testing complete** (see the [Test Summary Report](test-execution/Test_Summary_Report.md)) · 🔄 Test automation next
+✅ **Manual testing complete** (see the [Test Summary Report](test-execution/Test_Summary_Report.md)) · ✅ **18 automated tests** running in CI
 
 ### Results by test account
 
@@ -58,6 +60,56 @@ Details: [problem_user results](test-execution/Execution_problem_user.md) · [er
 
 See the full [Test Plan](test-plan/Test_Plan.md) for details.
 
+## Automated Tests
+
+The 18 test cases for login, shopping cart, and checkout are automated with **Python**, **Playwright**, and **Pytest**. They run as regression tests with `standard_user`, so every test is expected to pass.
+
+| Area | Test Cases | Automated | Test File |
+|---|---|---|---|
+| Login | 6 | 6 (TC-LOGIN-001 to 006) | [`test_login.py`](automation/tests/test_login.py) |
+| Product Catalog | 8 | 0 (manual only) | — |
+| Shopping Cart | 6 | 6 (TC-CART-001 to 006) | [`test_cart.py`](automation/tests/test_cart.py) |
+| Checkout | 6 | 6 (TC-CHECKOUT-001 to 006) | [`test_checkout.py`](automation/tests/test_checkout.py) |
+| **Total** | **26** | **18** | |
+
+Each automated test is named after its manual test case (for example, `test_checkout_006_complete_order` is TC-CHECKOUT-006), so the code can be matched to [Test_Cases.md](test-cases/Test_Cases.md).
+
+### How the tests are built
+
+- **Fixtures for preconditions** ([`conftest.py`](automation/tests/conftest.py)): each test starts from the page its test case requires, without repeating setup steps.
+
+  ```
+  page → logged_in_page → checkout_page → overview_page
+         (logs in)        (adds a product,  (fills the form,
+                           opens checkout)   clicks Continue)
+  ```
+- **Stable locators**: elements are found by their `data-test` attributes, not by text or layout.
+- **Full expected results**: negative tests check both that the user stays on the page and that the exact error message is shown.
+- **Calculated checks**: TC-CHECKOUT-005 reads the subtotal, tax, and total from the page and verifies the 8% tax and the sum.
+- **Waiting for content**: locators are scoped to the page section they belong to (for example, the cart list), so a test never acts on the previous page while the next one is loading.
+
+### Continuous integration
+
+[GitHub Actions](.github/workflows/tests.yml) runs all automated tests on every push and pull request. If a test fails, a screenshot of the failure is saved as a downloadable artifact. The badge at the top of this page shows the latest result.
+
+### Run the tests locally
+
+```powershell
+# 1. Create and activate a virtual environment
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+
+# 2. Install Pytest and Playwright, then the Chromium browser
+pip install -r automation/requirements.txt
+python -m playwright install chromium
+
+# 3. Run all tests
+pytest automation -v
+
+# Watch the browser while the tests run
+pytest automation -v --headed --slowmo 500
+```
+
 ## Testing Approach
 
 - Functional testing
@@ -73,7 +125,8 @@ See the full [Test Plan](test-plan/Test_Plan.md) for details.
 | Application | https://www.saucedemo.com/ |
 | OS | Windows |
 | Browser | Google Chrome |
-| Test Accounts | `standard_user` (functional testing), `problem_user` and `error_user` (bug finding) |
+| Test Accounts | `standard_user` (functional and automated regression testing), `problem_user` and `error_user` (bug finding) |
+| Automation | Python, Playwright, Pytest, GitHub Actions (Ubuntu, Chromium) |
 
 ## Project Structure
 
@@ -87,7 +140,15 @@ ecommerce-qa-testing/
 ├── test-execution/         # Results per test account and notes
 ├── bug-reports/            # 11 bug reports (BUG-001 to BUG-011)
 ├── screenshots/            # Test evidence
-└── automation/             # Automated tests (planned)
+├── automation/
+│   ├── requirements.txt    # Python packages for the automated tests
+│   └── tests/
+│       ├── conftest.py     # Fixtures: logged_in_page, checkout_page, overview_page
+│       ├── test_login.py   # TC-LOGIN-001 to 006
+│       ├── test_cart.py    # TC-CART-001 to 006
+│       └── test_checkout.py # TC-CHECKOUT-001 to 006
+└── .github/workflows/
+    └── tests.yml           # GitHub Actions: runs the tests on every push
 ```
 
 ## Deliverables
@@ -99,15 +160,18 @@ ecommerce-qa-testing/
 | Test Execution | ✅ Done for standard_user, problem_user, and error_user |
 | Bug Reports | ✅ Done (11 bugs reported) |
 | [Test Summary Report](test-execution/Test_Summary_Report.md) | ✅ Done |
-| Automated Tests | ⏳ Planned |
+| [Automated Tests](automation/tests/) | ✅ Done (18 tests) |
+| [CI pipeline](.github/workflows/tests.yml) | ✅ Done (GitHub Actions) |
 
 ## Tools
 
 - **Testing:** Google Chrome, manual testing
 - **Documentation:** VS Code, Markdown
+- **Bug evidence:** Jam.dev, Chrome DevTools
 - **Version control:** Git, GitHub
-- **Planned automation:** Python, Playwright, Pytest
+- **Automation:** Python, Playwright, Pytest
+- **CI:** GitHub Actions
 
 ## What I Learned
 
-_To be completed at the end of the project._
+See [Lessons Learned](test-execution/Test_Summary_Report.md#9-lessons-learned) in the Test Summary Report.
