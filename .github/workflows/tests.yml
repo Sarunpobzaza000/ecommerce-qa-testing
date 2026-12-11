@@ -1,0 +1,44 @@
+name: Playwright Tests
+
+# When to run: on every push to main, on every pull request,
+# and by hand from the Actions tab ("Run workflow" button).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download the project code onto GitHub's computer
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      # 2. Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 3. Install Pytest and Playwright (from automation/requirements.txt)
+      - name: Install dependencies
+        run: pip install -r automation/requirements.txt
+
+      # 4. Download the Chromium browser for Playwright
+      - name: Install Playwright browser
+        run: python -m playwright install --with-deps chromium
+
+      # 5. Run all automated tests; save a screenshot of any test that fails
+      - name: Run tests
+        run: pytest automation -v --screenshot only-on-failure --output test-results
+
+      # 6. If a test failed, upload the screenshots so you can download them
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
